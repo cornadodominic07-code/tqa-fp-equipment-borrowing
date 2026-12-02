@@ -1,25 +1,12 @@
 
-# Use Case Diagram
-
-```mermaid
 flowchart LR
     Student([Student])
     Personnel([Laboratory Personnel])
 
-    subgraph System["Laboratory Equipment Borrowing and Monitoring System"]
-        UC1([View Equipment])
-        UC2([Check Availability])
-        UC3([Submit Borrowing Request])
-        UC4([View Borrowing Requests])
-        UC5([Approve or Reject Request])
-        UC6([Monitor Equipment Returns])
-    end
+    UC1([UC-01: View Equipment Availability])
+    UC2([UC-02: Request Equipment Borrowing])
+    UC3([UC-03: Approve or Reject Borrowing Request])
 
     Student --- UC1
     Student --- UC2
-    Student --- UC3
-
-    Personnel --- UC4
-    Personnel --- UC5
-    Personnel --- UC6
-```
+    Personnel --- UC3

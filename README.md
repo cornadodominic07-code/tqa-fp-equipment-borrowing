@@ -8,7 +8,7 @@ A web-based system designed to manage school computer laboratory equipment, borr
 | Full Name | GitHub Username | Role |
 |---|---|---|
 | Dominic Cornado | Dominic Cornado | Test Lead |
-| Levnie  Apayor | Kororo-code | Developer |
+| Levnie G. Apayor | Kororo-code | Developer |
 | John Fritz Cesa | fritzcorbo250-stack | Test Automation Engineer |
 | Mark Allen Villamor | Static2k | Manual and Non-Functional Tester |
 

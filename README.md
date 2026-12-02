@@ -10,7 +10,7 @@ A web-based system designed to manage school computer laboratory equipment, borr
 | Dominic Cornado | Dominic Cornado | Test Lead |
 | Levnie G. Apayor | Kororo-code | Developer |
 | John Fritz Cesa | fritzcorbo250-stack | Test Automation Engineer |
-| Mark Allen Villamor | Static2k | Manual and Non-Functional Tester |
+| Mark Allen S. Villamor | Static2k | Manual and Non-Functional Tester |
 
 ## Project Description
 

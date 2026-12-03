@@ -1,0 +1,12 @@
+
+Requirement ID,Requirement,Test Case IDs,Status
+REQ-F01,View available equipment,TC-F01; TC-F07; TC-API01,Not run
+REQ-F02,Add equipment,TC-F02; TC-F03; TC-F04; TC-API02,Not run
+REQ-F03,Update equipment,TC-F05; TC-F06; TC-API03,Not run
+REQ-F04,View equipment details,TC-F07,Not run
+REQ-F05,Submit borrowing requests,TC-F08; TC-F09; TC-F10; TC-F11; TC-F12; TC-API04,Not run
+REQ-F06,Approve and reject borrowing requests,TC-F13; TC-F14; TC-API05,Not run
+REQ-F08,Record equipment returns,TC-F15,Not run
+REQ-NF01,Performance,TC-NF01,Not run
+REQ-NF02,Security and access control,TC-NF02; TC-NF05,Not run
+REQ-NF03,Usability and clear validation messages,TC-NF03; TC-NF04,Not run

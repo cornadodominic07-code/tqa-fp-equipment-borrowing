@@ -10,3 +10,6 @@ REQ-F08,Record equipment returns,TC-F15,Not run
 REQ-NF01,Performance,TC-NF01,Not run
 REQ-NF02,Security and access control,TC-NF02; TC-NF05,Not run
 REQ-NF03,Usability and clear validation messages,TC-NF03; TC-NF04,Not run
+Requirement ID	Requirement	Test Case IDs	Status
+REQ-F07	Record borrowing date and expected return date	TC-F16	Not run
+REQ-F09	Display borrowing transaction statuses	TC-F17	Not run

@@ -1,0 +1,11 @@
+Column	Header
+A	Test Case ID
+B	Requirement ID
+C	Title
+D	Preconditions
+E	Steps
+F	Test Data
+G	Expected Result
+H	Priority
+I	Type
+J	Method

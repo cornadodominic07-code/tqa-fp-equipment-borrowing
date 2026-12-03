@@ -32,3 +32,21 @@ Equipment Management
 - REQ-F04 – Allow users to view equipment details and availability.
 
 **Note:** All equipment names and quantities shown are sample data for the mockup.
++--------------------------------------------------+
+| LABORATORY EQUIPMENT SYSTEM                      |
++--------------------------------------------------+
+| Equipment Management                             |
+|                                                  |
+| [ Search Equipment...       ]  [ Add Equipment ] |
+|                                                  |
+| +------+----------------+----------+------------+ |
+| | ID   | Equipment      | Quantity | Status     | |
+| +------+----------------+----------+------------+ |
+| | 001  | Desktop PC     | 10       | Available  | |
+| | 002  | Keyboard       | 15       | Available  | |
+| | 003  | Mouse          | 12       | Available  | |
+| | 004  | Projector      | 2        | Unavailable| |
+| +------+----------------+----------+------------+ |
+|                                                  |
+| [ View Details ]  [ Edit Equipment ]             |
++--------------------------------------------------+

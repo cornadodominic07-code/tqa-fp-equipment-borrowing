@@ -41,3 +41,25 @@ Borrowing Requests
 - REQ-F09 – Display borrowing transaction statuses.
 
 **Note:** Names, dates, and request records are sample data for the mockup.
++--------------------------------------------------+
+| LABORATORY EQUIPMENT SYSTEM                      |
++--------------------------------------------------+
+| Borrowing Requests                               |
+|                                                  |
+| Student Name: [________________________]         |
+| Equipment:    [Select Equipment         v]       |
+| Quantity:     [____]                             |
+| Return Date:  [____ / ____ / ______]             |
+|                                                  |
+|                 [ Submit Request ]               |
+|                                                  |
+| Pending Requests                                 |
+| +------+------------+-------------+-------------+ |
+| | ID   | Student    | Equipment   | Status      | |
+| +------+------------+-------------+-------------+ |
+| | 001  | Juan       | Desktop PC  | Pending     | |
+| | 002  | Maria      | Projector   | Approved    | |
+| +------+------------+-------------+-------------+ |
+|                                                  |
+| [ Approve ]  [ Reject ]                          |
++--------------------------------------------------+

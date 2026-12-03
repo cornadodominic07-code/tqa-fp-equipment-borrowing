@@ -32,3 +32,24 @@
 - REQ-F09 – Display borrowing transaction statuses.
 
 **Note:** The numbers shown are sample values for the mockup, not actual system records.
+
+
++--------------------------------------------------+
+| LABORATORY EQUIPMENT SYSTEM          [User]      |
++--------------------------------------------------+
+| Dashboard                                        |
+|                                                  |
+| +-------------+ +-------------+                  |
+| | Total       | | Available   |                  |
+| | Equipment   | | Equipment   |                  |
+| |     25      | |     18      |                  |
+| +-------------+ +-------------+                  |
+|                                                  |
+| +-------------+ +-------------+                  |
+| | Borrowed    | | Overdue     |                  |
+| |     5       | |     2       |                  |
+| +-------------+ +-------------+                  |
+|                                                  |
+| Navigation:                                      |
+| Dashboard | Equipment | Requests | Returns       |
++--------------------------------------------------+

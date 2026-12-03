@@ -1,43 +1,45 @@
-
 # Database Design
+## Laboratory Equipment Borrowing and Monitoring System
 
-## 1. Users Table
+The system will use three main tables: Users, Equipment, and Borrowing.
 
-| Field | Data Type | Description |
+### 1. Users Table
+
+| Field | Data Type | Validation Rules |
 |---|---|---|
-| user_id | INT (PK) | Unique user identifier |
-| full_name | VARCHAR(100) | User's full name |
-| email | VARCHAR(100) | User's email |
-| password | VARCHAR(255) | Hashed password |
-| role | VARCHAR(30) | Student or Laboratory Personnel |
+| user_id | INTEGER | Primary key; required; unique; auto-increment |
+| full_name | VARCHAR(100) | Required; maximum 100 characters |
+| email | VARCHAR(100) | Required; valid email format; unique |
+| password | VARCHAR(255) | Required; minimum 8 characters; store hashed password |
+| role | VARCHAR(20) | Required; must be Student or Personnel |
 
-## 2. Equipment Table
+### 2. Equipment Table
 
-| Field | Data Type | Description |
+| Field | Data Type | Validation Rules |
 |---|---|---|
-| equipment_id | INT (PK) | Unique equipment identifier |
-| equipment_name | VARCHAR(100) | Equipment name |
-| description | TEXT | Equipment details |
-| quantity | INT | Available quantity |
-| status | VARCHAR(30) | Equipment condition or status |
+| equipment_id | INTEGER | Primary key; required; unique; auto-increment |
+| equipment_name | VARCHAR(100) | Required; maximum 100 characters |
+| description | TEXT | Optional; maximum 500 characters |
+| quantity | INTEGER | Required; must be 0 or greater |
+| status | VARCHAR(20) | Required; must be Available, Unavailable, or Under Maintenance |
 
-## 3. Borrowing Table
+### 3. Borrowing Table
 
-| Field | Data Type | Description |
+| Field | Data Type | Validation Rules |
 |---|---|---|
-| borrowing_id | INT (PK) | Unique borrowing identifier |
-| user_id | INT (FK) | Reference to Users |
-| equipment_id | INT (FK) | Reference to Equipment |
-| borrow_date | DATE | Date borrowed |
-| return_date | DATE | Expected return date |
-| status | VARCHAR(30) | Pending, Approved, Rejected, or Returned |
+| borrowing_id | INTEGER | Primary key; required; unique; auto-increment |
+| user_id | INTEGER | Required; foreign key referencing Users |
+| equipment_id | INTEGER | Required; foreign key referencing Equipment |
+| borrow_date | DATE | Required; valid date |
+| return_date | DATE | Required; must be later than borrow_date |
+| status | VARCHAR(20) | Required; must be Pending, Approved, Rejected, Returned, or Overdue |
 
-## 4. Database Relationships
+### Relationships
 
 - One user can submit multiple borrowing requests.
 - One equipment item can appear in multiple borrowing records.
 - Each borrowing record belongs to one user and one equipment item.
 
-## 5. Summary
+### Summary
 
-The proposed database structure organizes user information, laboratory equipment, and borrowing transactions.
+The database design organizes user information, laboratory equipment records, and borrowing transactions. Data types and validation rules help ensure accurate records and provide a basis for positive, negative, and boundary testing.

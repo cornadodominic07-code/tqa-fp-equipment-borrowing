@@ -4,22 +4,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laboratory Equipment Borrowing System</title>
+    <title>Laboratory Equipment Borrowing and Monitoring System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Laboratory Equipment Borrowing and Monitoring System</h1>
 
-    <p>Welcome to the Laboratory Equipment Borrowing and Monitoring System.</p>
-    <button onclick="showWelcomeMessage()">Test System</button>
-    
-    <h2>System Features</h2>
-    <ul>
-        <li>Equipment Management</li>
-        <li>Borrowing Requests</li>
-        <li>Return Monitoring</li>
-        <li>Equipment Availability</li>
-    </ul>
+    <div id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="brand-icon">LAB</div>
+            <h1>Laboratory Equipment</h1>
+            <p class="subtitle">Borrowing and Monitoring System</p>
+
+            <form id="loginForm">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+
+                <button type="submit" class="primary-btn full-width">Sign In</button>
+                <p id="loginMessage" class="message"></p>
+            </form>
+
+            <p class="login-note">Authorized Student and Personnel accounts only.</p>
+        </div>
+    </div>
+
+    <div id="appPage" class="app-page hidden">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon small">LAB</div>
+                <div>
+                    <strong>Lab Equipment</strong>
+                    <small>Borrowing System</small>
+                </div>
+            </div>
+
+            <nav>
+                <button class="nav-link active" data-section="dashboard">Dashboard</button>
+                <button class="nav-link" data-section="equipment">Equipment Inventory</button>
+                <button class="nav-link" data-section="borrowings">Borrowing Records</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p id="sidebarUser"></p>
+                <button id="logoutBtn" class="logout-btn">Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Laboratory Equipment Borrowing and Monitoring System</p>
+                </div>
+                <div class="user-info">
+                    <span id="userName"></span>
+                    <span id="userRole" class="role-badge"></span>
+                </div>
+            </header>
+
+            <section id="dashboardSection" class="content-section">
+                <div class="welcome-heading">
+                    <h2>Welcome, <span id="welcomeName"></span>!</h2>
+                    <p>Here's an overview of the laboratory equipment.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Equipment</span>
+                        <strong id="totalEquipment">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Available Units</span>
+                        <strong id="availableEquipment">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Pending Requests</span>
+                        <strong id="pendingRequests">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Approved Requests</span>
+                        <strong id="approvedRequests">0</strong>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Equipment Overview</h3>
+                            <p>Current laboratory inventory</p>
+                        </div>
+                        <button class="secondary-btn" data-go="equipment">View Inventory</button>
+                    </div>
+                    <div id="dashboardEquipment" class="equipment-preview"></div>
+                </div>
+            </section>
+
+            <section id="equipmentSection" class="content-section hidden">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Equipment Inventory</h3>
+                            <p>View and manage laboratory equipment.</p>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+                        <input type="search" id="equipmentSearch" placeholder="Search equipment...">
+                        <button id="showAddForm" class="primary-btn personnel-only hidden">+ Add Equipment</button>
+                    </div>
+
+                    <form id="equipmentForm" class="form-panel hidden">
+                        <h3 id="equipmentFormTitle">Add Equipment</h3>
+                        <input type="hidden" id="equipmentId">
+
+                        <div class="form-grid">
+                            <div>
+                                <label>Equipment Name</label>
+                                <input id="equipmentName" required>
+                            </div>
+                            <div>
+                                <label>Quantity</label>
+                                <input id="equipmentQuantity" type="number" min="0" required>
+                            </div>
+                            <div>
+                                <label>Status</label>
+                                <select id="equipmentStatus">
+                                    <option value="Available">Available</option>
+                                    <option value="Unavailable">Unavailable</option>
+                                    <option value="Under Maintenance">Under Maintenance</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Description</label>
+                                <input id="equipmentDescription">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn">Save Equipment</button>
+                            <button type="button" id="cancelEquipment" class="secondary-btn">Cancel</button>
+                        </div>
+                        <p id="equipmentMessage" class="message"></p>
+                    </form>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Equipment</th>
+                                    <th>Description</th>
+                                    <th>Total Quantity</th>
+                                    <th>Available</th>
+                                    <th>Status</th>
+                                    <th class="personnel-only hidden">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="equipmentTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="borrowingsSection" class="content-section hidden">
+                <div id="borrowFormPanel" class="panel student-only hidden">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Submit Borrowing Request</h3>
+                            <p>Request laboratory equipment for your academic activities.</p>
+                        </div>
+                    </div>
+
+                    <form id="borrowForm">
+                        <div class="form-grid">
+                            <div>
+                                <label>Equipment</label>
+                                <select id="borrowEquipment" required></select>
+                            </div>
+                            <div>
+                                <label>Quantity</label>
+                                <input id="borrowQuantity" type="number" min="1" value="1" required>
+                            </div>
+                            <div>
+                                <label>Expected Return Date</label>
+                                <input id="returnDate" type="date" required>
+                            </div>
+                            <div>
+                                <label>Purpose</label>
+                                <input id="borrowPurpose" placeholder="Enter borrowing purpose" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn">Submit Request</button>
+                        <p id="borrowMessage" class="message"></p>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Borrowing Records</h3>
+                            <p>Monitor requests and equipment returns.</p>
+                        </div>
+                        <button id="refreshBorrowings" class="secondary-btn">Refresh</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Borrower</th>
+                                    <th>Equipment</th>
+                                    <th>Quantity</th>
+                                    <th>Borrow Date</th>
+                                    <th>Return Date</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                    <th class="personnel-only hidden">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrowingTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <div id="globalMessage" class="global-message hidden"></div>
+        </main>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>

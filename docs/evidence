@@ -1,0 +1,23 @@
+M4 Unit Test Results Evidence (2026-12-04)
+=========================================
+
+Command: npm.cmd test
+
+Results:
+-----------------------------------------
+Equipment should be Available when stock remains: PASS
+Equipment should be Unavailable when stock is zero: PASS
+Equipment under maintenance should remain Under Maintenance: PASS
+Valid borrowing request should be approved: PASS
+Borrowing request should fail when stock is insufficient: PASS
+Borrowing request should fail for equipment under maintenance: PASS
+Rejected request cannot be approved again: PASS
+
+Summary:
+-----------------------------------------
+Tests: 7
+Passed: 7
+Failed: 0
+Cancelled: 0
+Skipped: 0
+Duration: 306.2923 ms

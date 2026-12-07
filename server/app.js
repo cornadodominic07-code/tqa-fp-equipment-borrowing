@@ -198,7 +198,7 @@ const finalStatus = quantity === 0 ? 'Unavailable' : status;
         description || '',
         quantity,
         quantity,
-        status
+        finalStatus
     );
 
     res.status(201).json({
@@ -237,7 +237,7 @@ if (!allowedStatuses.includes(status)) {
         });
     }
 
-    const available = quantity - (item.quantity - item.available_quantity);
+    const available = status === 'Under Maintenance' ? 0 : quantity - (item.quantity - item.available_quantity);
     const finalStatus =
     available === 0 && status === 'Available'
         ? 'Unavailable'
@@ -256,7 +256,7 @@ if (!allowedStatuses.includes(status)) {
         description || '',
         quantity,
         available,
-        status,
+        finalStatus,
         id
     );
 
@@ -490,3 +490,5 @@ app.get('/api/summary', requirePersonnel, (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
 });
+
+

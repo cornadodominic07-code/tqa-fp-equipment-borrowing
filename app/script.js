@@ -145,6 +145,7 @@ function statusClass(status) {
     return String(status).toLowerCase().replace(/\s+/g, '-');
 }
 
+// DISPLAY EQUIPMENT
 function renderEquipment() {
     const table = $('equipmentTable');
 
@@ -161,17 +162,27 @@ function renderEquipment() {
             <td>${escapeHTML(item.description || '-')}</td>
             <td>${item.quantity}</td>
             <td>${item.available_quantity}</td>
-            <td><span class="status ${statusClass(item.status)}">${escapeHTML(item.status)}</span></td>
-            ${currentUser.role === 'Personnel' ? `
-                <td>
-                    <button class="action-btn edit-btn" data-edit="${item.equipment_id}">Edit</button>
-                    <button class="action-btn delete-btn" data-delete="${item.equipment_id}">Delete</button>
-                </td>
-            ` : ''}
+            <td>
+                <span class="status ${statusClass(item.status)}">
+                    ${escapeHTML(item.status)}
+                </span>
+            </td>
+            <td>
+                <button class="action-btn view-btn"
+                    data-view="${item.equipment_id}">View</button>
+
+                ${currentUser.role === 'Personnel' ? `
+                    <button class="action-btn edit-btn"
+                        data-edit="${item.equipment_id}">Edit</button>
+                    <button class="action-btn delete-btn"
+                        data-delete="${item.equipment_id}">Delete</button>
+                ` : ''}
+            </td>
         </tr>
     `).join('');
 }
 
+// EQUIPMENT AVAILABLE FOR BORROWING
 function populateBorrowEquipment() {
     const select = $('borrowEquipment');
 
@@ -189,6 +200,7 @@ function populateBorrowEquipment() {
         `).join('');
 }
 
+// DISPLAY BORROWING RECORDS
 async function loadBorrowings() {
     try {
         borrowingCache = await api('/api/borrowings');
@@ -210,15 +222,22 @@ async function loadBorrowings() {
                 <td>${escapeHTML(item.borrow_date || '-')}</td>
                 <td>${escapeHTML(item.return_date || '-')}</td>
                 <td>${escapeHTML(item.purpose || '-')}</td>
-                <td><span class="status ${statusClass(item.status)}">${escapeHTML(item.status)}</span></td>
+                <td>
+                    <span class="status ${statusClass(item.status)}">
+                        ${escapeHTML(item.status)}
+                    </span>
+                </td>
                 ${currentUser.role === 'Personnel' ? `
                     <td>
                         ${item.status === 'Pending' ? `
-                            <button class="action-btn approve-btn" data-approve="${item.borrowing_id}">Approve</button>
-                            <button class="action-btn reject-btn" data-reject="${item.borrowing_id}">Reject</button>
+                            <button class="action-btn approve-btn"
+                                data-approve="${item.borrowing_id}">Approve</button>
+                            <button class="action-btn reject-btn"
+                                data-reject="${item.borrowing_id}">Reject</button>
                         ` : ''}
                         ${item.status === 'Approved' || item.status === 'Overdue' ? `
-                            <button class="action-btn return-btn" data-return="${item.borrowing_id}">Record Return</button>
+                            <button class="action-btn return-btn"
+                                data-return="${item.borrowing_id}">Record Return</button>
                         ` : ''}
                     </td>
                 ` : ''}
@@ -332,11 +351,33 @@ $('equipmentForm').addEventListener('submit', async event => {
     }
 });
 
-// EDIT AND DELETE EQUIPMENT
+// VIEW, EDIT AND DELETE EQUIPMENT
 $('equipmentTable').addEventListener('click', async event => {
+    const viewId = event.target.dataset.view;
     const editId = event.target.dataset.edit;
     const deleteId = event.target.dataset.delete;
 
+    // VIEW EQUIPMENT DETAILS
+    if (viewId) {
+        const item = equipmentCache.find(
+            equipment => equipment.equipment_id === Number(viewId)
+        );
+
+        if (!item) return;
+
+        alert(
+            `Equipment Details\n\n` +
+            `Name: ${item.equipment_name}\n` +
+            `Description: ${item.description || '-'}\n` +
+            `Total Quantity: ${item.quantity}\n` +
+            `Available Quantity: ${item.available_quantity}\n` +
+            `Status: ${item.status}`
+        );
+
+        return;
+    }
+
+    // EDIT EQUIPMENT
     if (editId) {
         const item = equipmentCache.find(
             equipment => equipment.equipment_id === Number(editId)
@@ -355,6 +396,7 @@ $('equipmentTable').addEventListener('click', async event => {
         return;
     }
 
+    // DELETE EQUIPMENT
     if (deleteId && confirm('Are you sure you want to delete this equipment?')) {
         try {
             await api(`/api/equipment/${deleteId}`, { method: 'DELETE' });
@@ -395,7 +437,7 @@ $('borrowForm').addEventListener('submit', async event => {
     }
 });
 
-// APPROVE, REJECT, AND RETURN
+// APPROVE, REJECT AND RETURN
 $('borrowingTable').addEventListener('click', async event => {
     const approveId = event.target.dataset.approve;
     const rejectId = event.target.dataset.reject;
@@ -434,7 +476,7 @@ $('borrowingTable').addEventListener('click', async event => {
     }
 });
 
-// REFRESH
+// REFRESH BORROWINGS
 $('refreshBorrowings').addEventListener('click', loadBorrowings);
 
 // RESTORE EXISTING SESSION AFTER PAGE REFRESH

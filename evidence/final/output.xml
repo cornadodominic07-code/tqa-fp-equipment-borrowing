@@ -1,0 +1,1314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.14.7 on win32)" generated="2026-12-07T15:58:38.272072" rpa="false" schemaversion="5">
+<suite id="s1" name="Equipment Ui Tests" source="C:\Users\admin\OneDrive\Desktop\M5-Git\tests\robot\equipment_ui_tests.robot">
+<test id="s1-t1" name="TC-UI01 Student Can Log In" line="38">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:40.643767" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:58:40.643118" elapsed="4.705562"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:58:45.349989" elapsed="0.090408"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:58:45.441426" elapsed="0.384380"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:58:40.640390" elapsed="5.185780"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:45.830558" level="INFO">Typing text 'student@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:58:45.829257" elapsed="0.363957"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:46.195086" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:58:46.286822" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:58:46.193926" elapsed="0.323593"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:46.519597" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:58:46.518525" elapsed="0.274878"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:58:46.794088" elapsed="0.956430"/>
+</kw>
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:58:45.827645" elapsed="1.923352"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:47.811467" level="INFO">Element 'id:userRole' contains text 'Student'.</msg>
+<arg>id:userRole</arg>
+<arg>Student</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-07T15:58:47.752316" elapsed="0.059487"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:48.064761" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-21.png"&gt;&lt;img src="selenium-screenshot-21.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:58:47.816643" elapsed="0.248463"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:58:48.065789" elapsed="3.502274"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:58:47.813205" elapsed="3.755113"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-07T15:58:40.637121" elapsed="10.931633"/>
+</test>
+<test id="s1-t2" name="TC-UI02 Dashboard Displays Equipment Statistics" line="43">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:51.573144" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:58:51.572653" elapsed="2.556403"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:58:54.129591" elapsed="0.048818"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:58:54.178983" elapsed="0.100732"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:58:51.571585" elapsed="2.708540"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:54.288259" level="INFO">Typing text 'student@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:58:54.283460" elapsed="0.377237"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:54.662766" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:58:54.843163" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:58:54.661450" elapsed="0.507954"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:55.172224" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:58:55.170338" elapsed="0.512173"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:58:55.683083" elapsed="0.605725"/>
+</kw>
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:58:54.281704" elapsed="2.007517"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:56.323507" level="INFO">Element 'id:dashboardSection' is displayed.</msg>
+<arg>id:dashboardSection</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:58:56.290092" elapsed="0.033696"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:56.369184" level="INFO">Element 'id:totalEquipment' contains text '10'.</msg>
+<arg>id:totalEquipment</arg>
+<arg>10</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-07T15:58:56.324633" elapsed="0.044826"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:56.550779" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-22.png"&gt;&lt;img src="selenium-screenshot-22.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:58:56.372256" elapsed="0.178850"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:58:56.551818" elapsed="2.487505"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:58:56.370616" elapsed="2.668934"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-07T15:58:51.570315" elapsed="7.469709"/>
+</test>
+<test id="s1-t3" name="TC-UI03 Student Can Open Equipment Inventory" line="49">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:58:59.044326" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:58:59.043860" elapsed="2.745647"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:59:01.790057" elapsed="0.286163"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:02.076775" elapsed="0.187784"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:58:59.042592" elapsed="3.222344"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:02.311448" level="INFO">Typing text 'student@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:02.286091" elapsed="0.772021"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:03.060320" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:59:03.134460" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:03.059116" elapsed="0.200690"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:03.261260" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:03.260393" elapsed="0.193592"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:03.454554" elapsed="0.388788"/>
+</kw>
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:59:02.281928" elapsed="1.561796"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:03.851407" level="INFO">Clicking element 'css:button[data-section="equipment"]'.</msg>
+<arg>css:button[data-section="equipment"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:03.848151" elapsed="0.209758"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:equipmentSection</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:04.058814" elapsed="0.040394"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:04.135925" level="INFO">Element 'id:equipmentTable' is displayed.</msg>
+<arg>id:equipmentTable</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:04.100347" elapsed="0.035778"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:04.163331" level="INFO">Current page contains text 'Desktop Computer'.</msg>
+<arg>Desktop Computer</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-12-07T15:59:04.136998" elapsed="0.026622"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:04.364546" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-23.png"&gt;&lt;img src="selenium-screenshot-23.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:59:04.166712" elapsed="0.198148"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:59:04.365424" elapsed="2.429378"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:59:04.164771" elapsed="2.630378"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:58:59.041416" elapsed="7.754314"/>
+</test>
+<test id="s1-t4" name="TC-UI04 Student Can Search Equipment" line="56">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:06.799694" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:59:06.799201" elapsed="3.033405"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:59:09.833241" elapsed="0.089403"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:09.923199" elapsed="0.151688"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:06.798212" elapsed="3.277102"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:10.086350" level="INFO">Typing text 'student@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:10.083177" elapsed="0.365106"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:10.450141" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:59:10.535994" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:10.449008" elapsed="0.244896"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:10.697819" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:10.694759" elapsed="0.200711"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:10.896204" elapsed="0.410038"/>
+</kw>
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:59:10.077030" elapsed="1.229673"/>
+</kw>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:11.309105" elapsed="0.034432"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:11.346130" level="INFO">Clicking element 'css:button[data-section="equipment"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:11.344363" elapsed="0.151087"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T15:59:12.497788" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T15:59:11.496019" elapsed="1.002032"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:12.498930" elapsed="0.030699"/>
+</kw>
+<arg>equipment</arg>
+<status status="PASS" start="2026-12-07T15:59:11.307845" elapsed="1.222023"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>id:equipmentSearch</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:12.530528" elapsed="0.054116"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:12.586009" level="INFO">Typing text 'Projector' into text field 'id:equipmentSearch'.</msg>
+<arg>id:equipmentSearch</arg>
+<arg>Projector</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:12.585467" elapsed="0.151996"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T15:59:14.740494" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T15:59:12.738371" elapsed="2.002357"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:14.781732" level="INFO">Element 'id:equipmentTable' contains text 'Projector'.</msg>
+<arg>id:equipmentTable</arg>
+<arg>Projector</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-07T15:59:14.741611" elapsed="0.040317"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:14.923256" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-24.png"&gt;&lt;img src="selenium-screenshot-24.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:59:14.783904" elapsed="0.139666"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:59:14.924303" elapsed="2.639055"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:59:14.782810" elapsed="2.780861"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:06.797041" elapsed="10.767162"/>
+</test>
+<test id="s1-t5" name="TC-UI05 Student Can View Borrowing Records" line="64">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:17.569039" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:59:17.568463" elapsed="2.787723"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:59:20.356755" elapsed="0.065067"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:20.423182" elapsed="0.078958"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:17.567169" elapsed="2.935419"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:20.506019" level="INFO">Typing text 'student@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:20.504846" elapsed="0.383738"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:20.890846" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:59:20.968026" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:20.889376" elapsed="0.225131"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:21.116709" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:21.115952" elapsed="0.229502"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:21.345992" elapsed="0.392322"/>
+</kw>
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:59:20.503480" elapsed="1.235192"/>
+</kw>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:21.740556" elapsed="0.038504"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:21.781240" level="INFO">Clicking element 'css:button[data-section="borrowings"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:21.780002" elapsed="0.177497"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T15:59:22.960206" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T15:59:21.958290" elapsed="1.002203"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:22.960960" elapsed="0.032640"/>
+</kw>
+<arg>borrowings</arg>
+<status status="PASS" start="2026-12-07T15:59:21.739501" elapsed="1.255677"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:23.024009" level="INFO">Element 'id:borrowingTable' is displayed.</msg>
+<arg>id:borrowingTable</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:22.995892" elapsed="0.028303"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:23.053350" level="INFO">Element 'id:borrowFormPanel' is displayed.</msg>
+<arg>id:borrowFormPanel</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:23.025262" elapsed="0.028297"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:23.205237" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-25.png"&gt;&lt;img src="selenium-screenshot-25.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:59:23.056124" elapsed="0.149422"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:59:23.206160" elapsed="2.436593"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:59:23.054702" elapsed="2.588353"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:17.565847" elapsed="8.077792"/>
+</test>
+<test id="s1-t6" name="TC-UI06 Student Borrowing Form Has Required Fields" line="70">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:25.648950" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:59:25.648291" elapsed="2.615086"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:59:28.264050" elapsed="0.129448"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:28.394058" elapsed="0.288515"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:25.646848" elapsed="3.036140"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:28.689012" level="INFO">Typing text 'student@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:28.685747" elapsed="0.311848"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:28.999657" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:59:29.077599" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:28.998237" elapsed="0.189391"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:29.189219" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:29.188366" elapsed="0.216515"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:29.405455" elapsed="0.378413"/>
+</kw>
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:59:28.684123" elapsed="1.100082"/>
+</kw>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:29.786160" elapsed="0.031194"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:29.819901" level="INFO">Clicking element 'css:button[data-section="borrowings"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:29.818451" elapsed="0.148080"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T15:59:30.968620" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T15:59:29.967092" elapsed="1.001736"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:30.969199" elapsed="0.030656"/>
+</kw>
+<arg>borrowings</arg>
+<status status="PASS" start="2026-12-07T15:59:29.785101" elapsed="1.215015"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:31.030092" level="INFO">Element 'id:borrowEquipment' is displayed.</msg>
+<arg>id:borrowEquipment</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:31.000788" elapsed="0.029511"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:31.060687" level="INFO">Element 'id:borrowQuantity' is displayed.</msg>
+<arg>id:borrowQuantity</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:31.030904" elapsed="0.029987"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:31.090961" level="INFO">Element 'id:returnDate' is displayed.</msg>
+<arg>id:returnDate</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:31.061603" elapsed="0.029540"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:31.120384" level="INFO">Element 'id:borrowPurpose' is displayed.</msg>
+<arg>id:borrowPurpose</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:31.091857" elapsed="0.028715"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:31.277078" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-26.png"&gt;&lt;img src="selenium-screenshot-26.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:59:31.122448" elapsed="0.154978"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:59:31.278056" elapsed="2.391556"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:59:31.121356" elapsed="2.548500"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:25.645359" elapsed="8.024931"/>
+</test>
+<test id="s1-t7" name="TC-UI07 Personnel Can Open Equipment Management" line="78">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:33.675175" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:59:33.674611" elapsed="2.796551"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:59:36.472214" elapsed="0.096185"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:36.568960" elapsed="0.151496"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:33.673368" elapsed="3.047510"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:36.727539" level="INFO">Typing text 'personnel@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:36.726500" elapsed="0.279665"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:37.008412" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:59:37.080455" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:37.006854" elapsed="0.213552"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:37.222038" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:37.220998" elapsed="0.221439"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:37.443017" elapsed="0.376134"/>
+</kw>
+<arg>${PERSONNEL_EMAIL}</arg>
+<arg>${PERSONNEL_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:59:36.724952" elapsed="1.094462"/>
+</kw>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:37.821573" elapsed="0.044003"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:37.867698" level="INFO">Clicking element 'css:button[data-section="equipment"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:37.866431" elapsed="0.200527"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T15:59:39.069443" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T15:59:38.067622" elapsed="1.002083"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:39.070167" elapsed="0.032308"/>
+</kw>
+<arg>equipment</arg>
+<status status="PASS" start="2026-12-07T15:59:37.820308" elapsed="1.282417"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:39.136733" level="INFO">Element 'id:showAddForm' is displayed.</msg>
+<arg>id:showAddForm</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:39.103456" elapsed="0.033565"/>
+</kw>
+<kw name="Element Should Be Enabled" owner="SeleniumLibrary">
+<arg>id:showAddForm</arg>
+<doc>Verifies that element identified by ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-12-07T15:59:39.137741" elapsed="0.043255"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:39.373886" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-27.png"&gt;&lt;img src="selenium-screenshot-27.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:59:39.183338" elapsed="0.190887"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:59:39.374831" elapsed="2.731609"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:59:39.181998" elapsed="2.924766"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2026-12-07T15:59:33.671633" elapsed="8.435700"/>
+</test>
+<test id="s1-t8" name="TC-UI08 Personnel Can Open Add Equipment Form" line="85">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:42.113902" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:59:42.113159" elapsed="2.405791"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:59:44.519580" elapsed="0.070999"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:44.591196" elapsed="0.092428"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:42.111590" elapsed="2.572435"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:44.687753" level="INFO">Typing text 'personnel@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:44.686590" elapsed="0.320534"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:45.008868" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:59:45.077158" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:45.007761" elapsed="0.181610"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:45.191048" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:45.190149" elapsed="0.170809"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:45.361754" elapsed="0.331313"/>
+</kw>
+<arg>${PERSONNEL_EMAIL}</arg>
+<arg>${PERSONNEL_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:59:44.685041" elapsed="1.008446"/>
+</kw>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:45.696190" elapsed="0.033663"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:45.731592" level="INFO">Clicking element 'css:button[data-section="equipment"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:45.730579" elapsed="0.144757"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T15:59:46.877674" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T15:59:45.875960" elapsed="1.002026"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:46.878523" elapsed="0.035554"/>
+</kw>
+<arg>equipment</arg>
+<status status="PASS" start="2026-12-07T15:59:45.694360" elapsed="1.219961"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:showAddForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:46.914905" elapsed="0.034530"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:46.950984" level="INFO">Executing JavaScript:
+document.getElementById('showAddForm').click()
+Without any arguments.</msg>
+<arg>document.getElementById('showAddForm').click()</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-12-07T15:59:46.950398" elapsed="0.022214"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:equipmentForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:46.973396" elapsed="0.036396"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:47.045897" level="INFO">Element 'id:equipmentFormTitle' contains text 'Add Equipment'.</msg>
+<arg>id:equipmentFormTitle</arg>
+<arg>Add Equipment</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-07T15:59:47.010457" elapsed="0.035655"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:47.197786" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-28.png"&gt;&lt;img src="selenium-screenshot-28.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:59:47.047989" elapsed="0.150102"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:59:47.198688" elapsed="2.484437"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:59:47.046961" elapsed="2.636479"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:42.109414" elapsed="7.582134"/>
+</test>
+<test id="s1-t9" name="TC-UI09 Logout Returns User To Login Page" line="93">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:49.716074" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:59:49.715324" elapsed="2.808888"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:59:52.524929" elapsed="0.075846"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:52.601350" elapsed="0.089508"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:49.714094" elapsed="2.977117"/>
+</kw>
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:52.697002" level="INFO">Typing text 'student@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:52.694508" elapsed="0.309282"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:53.008439" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T15:59:53.081551" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:53.005879" elapsed="0.192815"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:53.202836" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:53.201316" elapsed="0.190425"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:53.392561" elapsed="0.349556"/>
+</kw>
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T15:59:52.692346" elapsed="1.050128"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:53.744276" level="INFO">Clicking element 'id:logoutBtn'.</msg>
+<arg>id:logoutBtn</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T15:59:53.743380" elapsed="0.135732"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>15s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T15:59:53.879959" elapsed="0.048202"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:54.498413" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-29.png"&gt;&lt;img src="selenium-screenshot-29.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T15:59:53.930678" elapsed="0.568051"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T15:59:54.499312" elapsed="2.855263"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T15:59:53.929306" elapsed="3.425575"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:49.712850" elapsed="7.642474"/>
+</test>
+<test id="s1-t10" name="TC-UI10 Equipment Search Handles Multiple Inputs" line="98">
+<kw name="Open Login Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-07T15:59:57.358947" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-07T15:59:57.358505" elapsed="2.607856"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-07T15:59:59.966972" elapsed="0.092072"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:loginForm</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:00.060049" elapsed="0.127350"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:57.357549" elapsed="2.830224"/>
+</kw>
+<kw name="Search Equipment And Verify">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:00.262815" level="INFO">Element 'id:loginForm' is displayed.</msg>
+<arg>id:loginForm</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:00.192450" elapsed="0.070672"/>
+</kw>
+<msg time="2026-12-07T16:00:00.263884" level="INFO">${login_visible} = True</msg>
+<var>${login_visible}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:loginForm</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-07T16:00:00.190459" elapsed="0.073595"/>
+</kw>
+<if>
+<branch type="IF" condition="${login_visible}">
+<kw name="Login As">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:00.270077" level="INFO">Typing text 'student@example.com' into text field 'id:email'.</msg>
+<arg>id:email</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:00.269128" elapsed="0.271864"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:00.542878" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-07T16:00:00.607486" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:00.541997" elapsed="0.174171"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:00.718580" level="INFO">Clicking button 'xpath://form[@id="loginForm"]//button[@type="submit"]'.</msg>
+<arg>xpath://form[@id="loginForm"]//button[@type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:00.716711" elapsed="0.165884"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:00.883146" elapsed="0.328247"/>
+</kw>
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="PASS" start="2026-12-07T16:00:00.266001" elapsed="0.945734"/>
+</kw>
+<status status="PASS" start="2026-12-07T16:00:00.264723" elapsed="0.947185"/>
+</branch>
+<status status="PASS" start="2026-12-07T16:00:00.264518" elapsed="0.947575"/>
+</if>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:01.213586" elapsed="0.032141"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:01.247134" level="INFO">Clicking element 'css:button[data-section="equipment"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:01.246424" elapsed="0.155482"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T16:00:02.403886" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T16:00:01.402478" elapsed="1.001706"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:02.404890" elapsed="0.032666"/>
+</kw>
+<arg>equipment</arg>
+<status status="PASS" start="2026-12-07T16:00:01.212600" elapsed="1.225223"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:02.438830" level="INFO">Typing text 'Desktop' into text field 'id:equipmentSearch'.</msg>
+<arg>id:equipmentSearch</arg>
+<arg>${search_term}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:02.438197" elapsed="0.121843"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>id:equipmentTable</arg>
+<arg>${expected_result}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-07T16:00:02.560417" elapsed="0.064901"/>
+</kw>
+<arg>Desktop</arg>
+<arg>Desktop Computer</arg>
+<status status="PASS" start="2026-12-07T16:00:00.189030" elapsed="2.436594"/>
+</kw>
+<kw name="Search Equipment And Verify">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:02.876575" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-30.png"&gt;&lt;img src="selenium-screenshot-30.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-07T16:00:02.879679" level="FAIL">The element 'id:loginForm' should be visible, but it is not.</msg>
+<arg>id:loginForm</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-12-07T16:00:02.628242" elapsed="0.274663">The element 'id:loginForm' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-12-07T16:00:02.906065" level="INFO">${login_visible} = False</msg>
+<var>${login_visible}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:loginForm</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-07T16:00:02.627373" elapsed="0.278953"/>
+</kw>
+<if>
+<branch type="IF" condition="${login_visible}">
+<kw name="Login As">
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="NOT RUN" start="2026-12-07T16:00:02.909788" elapsed="0.000204"/>
+</kw>
+<status status="NOT RUN" start="2026-12-07T16:00:02.906858" elapsed="0.003703"/>
+</branch>
+<status status="PASS" start="2026-12-07T16:00:02.906682" elapsed="0.004128"/>
+</if>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:02.920100" elapsed="0.086085"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:03.007887" level="INFO">Clicking element 'css:button[data-section="equipment"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:03.006866" elapsed="0.169906"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T16:00:04.179118" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T16:00:03.177374" elapsed="1.002246"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:04.180191" elapsed="0.031010"/>
+</kw>
+<arg>equipment</arg>
+<status status="PASS" start="2026-12-07T16:00:02.911380" elapsed="1.300326"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:04.213715" level="INFO">Typing text 'Keyboard' into text field 'id:equipmentSearch'.</msg>
+<arg>id:equipmentSearch</arg>
+<arg>${search_term}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:04.212794" elapsed="0.103968"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>id:equipmentTable</arg>
+<arg>${expected_result}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-07T16:00:04.317168" elapsed="0.055321"/>
+</kw>
+<arg>Keyboard</arg>
+<arg>Keyboard</arg>
+<status status="PASS" start="2026-12-07T16:00:02.626630" elapsed="1.746122"/>
+</kw>
+<kw name="Search Equipment And Verify">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:04.561663" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-31.png"&gt;&lt;img src="selenium-screenshot-31.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-07T16:00:04.562210" level="FAIL">The element 'id:loginForm' should be visible, but it is not.</msg>
+<arg>id:loginForm</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-12-07T16:00:04.375331" elapsed="0.189279">The element 'id:loginForm' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-12-07T16:00:04.564975" level="INFO">${login_visible} = False</msg>
+<var>${login_visible}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:loginForm</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-07T16:00:04.374331" elapsed="0.190724"/>
+</kw>
+<if>
+<branch type="IF" condition="${login_visible}">
+<kw name="Login As">
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="NOT RUN" start="2026-12-07T16:00:04.565990" elapsed="0.000135"/>
+</kw>
+<status status="NOT RUN" start="2026-12-07T16:00:04.565305" elapsed="0.001040"/>
+</branch>
+<status status="PASS" start="2026-12-07T16:00:04.565243" elapsed="0.001282"/>
+</if>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:04.568079" elapsed="0.025813"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:04.595001" level="INFO">Clicking element 'css:button[data-section="equipment"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:04.594387" elapsed="0.089387"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T16:00:05.685496" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T16:00:04.684165" elapsed="1.001695"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:05.686399" elapsed="0.026611"/>
+</kw>
+<arg>equipment</arg>
+<status status="PASS" start="2026-12-07T16:00:04.566997" elapsed="1.146271"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:05.714247" level="INFO">Typing text 'Projector' into text field 'id:equipmentSearch'.</msg>
+<arg>id:equipmentSearch</arg>
+<arg>${search_term}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:05.713628" elapsed="0.089617"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>id:equipmentTable</arg>
+<arg>${expected_result}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-07T16:00:05.803682" elapsed="0.061633"/>
+</kw>
+<arg>Projector</arg>
+<arg>Projector</arg>
+<status status="PASS" start="2026-12-07T16:00:04.373592" elapsed="1.492094"/>
+</kw>
+<kw name="Search Equipment And Verify">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:06.090332" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-32.png"&gt;&lt;img src="selenium-screenshot-32.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-07T16:00:06.090782" level="FAIL">The element 'id:loginForm' should be visible, but it is not.</msg>
+<arg>id:loginForm</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-12-07T16:00:05.868447" elapsed="0.234930">The element 'id:loginForm' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-12-07T16:00:06.109938" level="INFO">${login_visible} = False</msg>
+<var>${login_visible}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:loginForm</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-07T16:00:05.867537" elapsed="0.242748"/>
+</kw>
+<if>
+<branch type="IF" condition="${login_visible}">
+<kw name="Login As">
+<arg>${STUDENT_EMAIL}</arg>
+<arg>${STUDENT_PASSWORD}</arg>
+<status status="NOT RUN" start="2026-12-07T16:00:06.111637" elapsed="0.000131"/>
+</kw>
+<status status="NOT RUN" start="2026-12-07T16:00:06.110926" elapsed="0.001032"/>
+</branch>
+<status status="PASS" start="2026-12-07T16:00:06.110788" elapsed="0.001377"/>
+</if>
+<kw name="Navigate To Section">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:appPage</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:06.113817" elapsed="0.047403"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:06.163077" level="INFO">Clicking element 'css:button[data-section="equipment"]'.</msg>
+<arg>css:button[data-section="${section}"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:06.161925" elapsed="0.097957"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-07T16:00:07.262138" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-07T16:00:06.260288" elapsed="1.002133"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:${section}Section</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-07T16:00:07.262816" elapsed="0.026861"/>
+</kw>
+<arg>equipment</arg>
+<status status="PASS" start="2026-12-07T16:00:06.112642" elapsed="1.177425"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:07.291526" level="INFO">Typing text 'Webcam' into text field 'id:equipmentSearch'.</msg>
+<arg>id:equipmentSearch</arg>
+<arg>${search_term}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-07T16:00:07.290643" elapsed="0.092862"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>id:equipmentTable</arg>
+<arg>${expected_result}</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-07T16:00:07.383914" elapsed="0.054641"/>
+</kw>
+<arg>Webcam</arg>
+<arg>Webcam</arg>
+<status status="PASS" start="2026-12-07T16:00:05.866697" elapsed="1.572143"/>
+</kw>
+<kw name="Run Keywords" owner="BuiltIn" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-07T16:00:07.590349" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-33.png"&gt;&lt;img src="selenium-screenshot-33.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-07T16:00:07.441270" elapsed="0.149485"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-07T16:00:07.591367" elapsed="2.734300"/>
+</kw>
+<arg>Capture Page Screenshot</arg>
+<arg>AND</arg>
+<arg>Close All Browsers</arg>
+<doc>Executes all the given keywords in a sequence.</doc>
+<status status="PASS" start="2026-12-07T16:00:07.439716" elapsed="2.886470"/>
+</kw>
+<status status="PASS" start="2026-12-07T15:59:57.356521" elapsed="12.970301"/>
+</test>
+<doc>M5 UI automation tests for the Laboratory Equipment Borrowing System.</doc>
+<status status="PASS" start="2026-12-07T15:58:38.280386" elapsed="92.049165"/>
+</suite>
+<statistics>
+<total>
+<stat pass="10" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="3" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Equipment Ui Tests" id="s1" pass="10" fail="0" skip="0">Equipment Ui Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

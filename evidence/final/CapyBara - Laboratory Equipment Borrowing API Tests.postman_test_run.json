@@ -1,0 +1,318 @@
+{
+	"id": "be786cd0-30b5-4ddc-9405-665f8ca0ec06",
+	"name": "CapyBara - Laboratory Equipment Borrowing API Tests",
+	"timestamp": "2026-12-07T07:05:17.454Z",
+	"collection_id": "57898979-56c3ae85-f530-402a-b9eb-b37545a42246",
+	"folder_id": 0,
+	"environment_id": "57898979-286ae5d9-d4fd-419a-9d28-ec8b89a95efc",
+	"totalPass": 16,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-07T07:05:15.131Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "047018e3-8d67-4006-a864-65150ac2e1fb",
+			"name": "TC-API01 - System Status",
+			"url": "http://localhost:3000/api/status",
+			"time": 32,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Success payload": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Success payload": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				32
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Success payload": true
+				}
+			]
+		},
+		{
+			"id": "4cc5036d-82a6-4b24-9288-c9d599a50ae4",
+			"name": "TC-API02 - System Information",
+			"url": "http://localhost:3000/api/info",
+			"time": 11,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Info fields": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Info fields": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Info fields": true
+				}
+			]
+		},
+		{
+			"id": "f583926e-87a7-4721-8916-bad4c899f81e",
+			"name": "TC-API03 - Personnel Login",
+			"url": "http://localhost:3000/api/login",
+			"time": 215,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Login HTTP 200": true,
+				"Personnel login payload": true
+			},
+			"testPassFailCounts": {
+				"Login HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Personnel login payload": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				215
+			],
+			"allTests": [
+				{
+					"Login HTTP 200": true,
+					"Personnel login payload": true
+				}
+			]
+		},
+		{
+			"id": "e0d566d3-d0d1-4c73-871c-b035a80794d3",
+			"name": "TC-API04 - Current User",
+			"url": "http://localhost:3000/api/me",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Current user is Personnel": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Current user is Personnel": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Current user is Personnel": true
+				}
+			]
+		},
+		{
+			"id": "55efcb47-1773-4a89-874b-d032fdb7ac15",
+			"name": "TC-API05 - Equipment List",
+			"url": "http://localhost:3000/api/equipment",
+			"time": 12,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Equipment is an array": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Equipment is an array": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Equipment is an array": true
+				}
+			]
+		},
+		{
+			"id": "00bec79b-cb4e-46df-94cb-88f154c21ec5",
+			"name": "TC-API06 - Borrowing Requests",
+			"url": "http://localhost:3000/api/borrowings",
+			"time": 12,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Borrowings is an array": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Borrowings is an array": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Borrowings is an array": true
+				}
+			]
+		},
+		{
+			"id": "60c45102-a8be-4117-80a2-05f93860f218",
+			"name": "TC-API07 - Personnel Summary",
+			"url": "http://localhost:3000/api/summary",
+			"time": 15,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Summary counters are numeric": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Summary counters are numeric": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Summary counters are numeric": true
+				}
+			]
+		},
+		{
+			"id": "a51fb23c-f687-4312-9ef8-3d139e76618e",
+			"name": "TC-API08 - Negative Authorization: Personnel Cannot Borrow",
+			"url": "http://localhost:3000/api/borrow",
+			"time": 12,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Personnel forbidden from student endpoint": true,
+				"Authorization error is correct": true
+			},
+			"testPassFailCounts": {
+				"Personnel forbidden from student endpoint": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Authorization error is correct": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Personnel forbidden from student endpoint": true,
+					"Authorization error is correct": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 319,
+	"collection": {
+		"requests": [
+			{
+				"id": "047018e3-8d67-4006-a864-65150ac2e1fb",
+				"method": "GET"
+			},
+			{
+				"id": "4cc5036d-82a6-4b24-9288-c9d599a50ae4",
+				"method": "GET"
+			},
+			{
+				"id": "f583926e-87a7-4721-8916-bad4c899f81e",
+				"method": "POST"
+			},
+			{
+				"id": "e0d566d3-d0d1-4c73-871c-b035a80794d3",
+				"method": "GET"
+			},
+			{
+				"id": "55efcb47-1773-4a89-874b-d032fdb7ac15",
+				"method": "GET"
+			},
+			{
+				"id": "00bec79b-cb4e-46df-94cb-88f154c21ec5",
+				"method": "GET"
+			},
+			{
+				"id": "60c45102-a8be-4117-80a2-05f93860f218",
+				"method": "GET"
+			},
+			{
+				"id": "a51fb23c-f687-4312-9ef8-3d139e76618e",
+				"method": "POST"
+			}
+		]
+	}
+}
